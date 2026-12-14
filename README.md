@@ -1,17 +1,17 @@
 <p align="center"><strong>🇺🇸 English</strong> · <a href="https://github.com/GugaChali/Calculadora-Python/blob/main/README.pt-BR.md">🇧🇷 Português</a></p>
 
+[![Open calculator](https://img.shields.io/badge/Open_calculator-78E8D5?style=for-the-badge&logo=githubpages&logoColor=181717)](https://gugachali.github.io/Calculadora-Python/)
+
 <div align="center">
 
 # 🧮 Python Calculator
 
-**A command-line calculator built from scratch with Python.**
-
-Exploring mathematical operations, recursive algorithms, input validation, and expression parsing with Abstract Syntax Trees.
+**A bilingual calculator for the browser and terminal.**
 
 <p>
   <img src="https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.x" />
   <img src="https://img.shields.io/badge/Status-In_Development-yellow?style=for-the-badge" alt="In development" />
-  <img src="https://img.shields.io/badge/Interface-CLI-181717?style=for-the-badge&logo=windowsterminal&logoColor=white" alt="Command-line interface" />
+  <img src="https://img.shields.io/badge/Interface-Web_%2B_CLI-181717?style=for-the-badge&logo=windowsterminal&logoColor=white" alt="Command-line interface" />
 </p>
 
 [Features](#-features) · [How It Works](#-how-it-works) · [Technologies](#-technologies) · [Getting Started](#-getting-started)
@@ -20,33 +20,27 @@ Exploring mathematical operations, recursive algorithms, input validation, and e
 
 ---
 
-## 📌 About
+## 📱 How to use
 
-**Python Calculator** is an interactive command-line application developed as a hands-on project to practice Python programming and problem-solving.
+[Open the calculator](https://gugachali.github.io/Calculadora-Python/) or open `index.html` locally. Switch between English and Portuguese at the top. In the terminal, choose your language at startup.
 
-It goes beyond basic arithmetic by exploring recursive expression evaluation, Abstract Syntax Trees (AST), exception handling, input validation, and manual string parsing.
-
-The project is continuously evolving as new programming concepts are learned and applied.
-
----
+On mobile, use the calculator keypad to build an expression. Tap the input field directly to open your phone’s keyboard. **AC** clears the fields and **⌫** deletes a character or selection.
 
 ## ✨ Features
 
-| Feature | Description | Status |
-| :--- | :--- | :---: |
-| ➕ **Basic operations** | Addition, subtraction, multiplication, and division | 🟢 |
-| ⚡ **Exponentiation** | Power calculations using the `**` operator | 🟢 |
-| √ **Square root** | Square root calculations using Python's `math` module | 🟡 |
-| 🧮 **Expression evaluation** | Recursive evaluation of mathematical expressions using AST | 🟢 |
-| 📊 **Percentages** | Percentage calculations, increases, and discounts | 🟢 |
-| 📐 **First-degree equations** | Initial parsing and coefficient extraction | 🚧 |
-| 📈 **Second-degree equations** | Equation-solving functionality | ⏳ |
+| Mode | Web example | Result |
+| --- | --- | --- |
+| Expression | `(12 + 3) × 2` | 30 |
+| Square root and power | `√(81) + 2^3` | 17 |
+| Percentage | Increase 200 by 15% | 230 |
+| Linear equation | `2x + 4 = 10` | x = 3 |
+| Quadratic equation | a = 1, b = −5, c = 6 | x = 3 or x = 2 |
 
-<sub>🟢 Implemented · 🟡 Implemented, with improvements needed · 🚧 In progress · ⏳ Planned</sub>
-
----
+In expressions, `%` returns the remainder. Use **Percentage** for increases and discounts.
 
 ## ⚙️ How It Works
+
+The web version uses HTML, CSS and JavaScript to calculate in the browser. The sections below describe the Python implementation.
 
 ### Abstract Syntax Trees (AST)
 One of the central technical features is the use of Python's `ast` module to parse mathematical expressions. Instead of relying on Python's built-in `eval()`, the calculator traverses the generated syntax tree recursively and evaluates supported operations.
@@ -73,15 +67,13 @@ The percentage module currently includes three modes:
 - Percentage increase.
 - Percentage decrease (discount).
 
-### Equation parsing
-The first-degree equation module explores manual string parsing, character indexing, variable identification, and coefficient extraction. The equation-solving logic is still being developed.
-
----
+### Equations
+The calculator collects x terms and constants on both sides. For quadratics, it computes the discriminant of `ax² + bx + c = 0` and reports real roots.
 
 ## 🧰 Technologies
 
 <div align="center">
-  <img src="https://skillicons.dev/icons?i=python" height="64" alt="Python" />
+  <img src="https://skillicons.dev/icons?i=python,html,css,js" height="64" alt="Python, HTML, CSS, JavaScript" />
 </div>
 
 <br>
