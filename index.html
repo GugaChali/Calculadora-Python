@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora · GugaChali</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 20% 0,#302453,transparent 57%),#0c1020;color:#faf9ff;font:16px system-ui;min-height:100vh}
+main{width:min(94%,510px);margin:auto;padding:5vh 0}
+header,footer,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{margin:0 5px 22px}h1{font-size:24px;margin:0}h1 span{color:#79efe0}
+section{background:#191d33;border:1px solid #393957;border-radius:26px;padding:clamp(12px,4vw,24px);box-shadow:0 24px 64px #06081377}
+button,select,input{font:inherit;color:inherit;background:#2a304b;border:1px solid transparent;border-radius:13px;padding:12px;min-width:0}
+button,select{cursor:pointer}button{font-weight:600}button:hover{filter:brightness(1.25)}button:active{transform:scale(.96)}
+:focus-visible{outline:2px solid #ffbe83}
+nav button,header button{font-size:14px;padding:10px 8px}
+nav button{flex:1;background:transparent;color:#c0bfd9}
+[aria-pressed=true]{background:#41366c;color:#ede1ff}
+article{margin:18px 0;background:#0e1226;border-radius:17px;padding:16px}
+input,select{width:100%;margin-top:7px}input{font:22px monospace}
+label,small,footer{color:#bdbdd9;font-size:14px}label{display:block;flex:1;margin-bottom:12px}
+output{display:block;font-size:32px;font-weight:600;color:#7af2dc;text-align:right;overflow-wrap:anywhere;margin-top:9px}
+output.error{color:#ffacac;font-size:18px}
+#keys{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+#keys button{font-size:21px;min-height:52px}
+.op{background:#39315c;color:#dcc6ff}.clear{color:#ffb7a5}
+button.go{background:#78e8d5;color:#102630;width:100%}
+footer{padding:18px 6px}a{color:#c7b3ff}
+</style>
+<main>
+<header><h1><span>∑</span> <b id="title"></b></h1><button id="language"></button></header>
+<section>
+<nav></nav>
+<form>
+<article><div id="fields"></div><small id="hint"></small><output aria-live="polite">0</output></article>
+<div id="keys"></div>
+</form>
+</section>
+<footer><span>GugaChali</span><a href="https://github.com/GugaChali/Calculadora-Python">GitHub ↗</a></footer>
+</main>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+let en=navigator.language.startsWith('en'),mode=0,kind=0;
+const t=(pt,eng)=>en?eng:pt;
+const labels=()=>[t('Expressão','Expression'),t('Porcentagem','Percentage'),t('Equações','Equations')];
+const out=$('output');
+function reset(){out.className='';out.textContent='0'}
+function draw(keep=false){
+ const values=keep?[...document.querySelectorAll('input')].map(i=>i.value):[];
+ document.documentElement.lang=en?'en':'pt-BR';
+ $('#title').textContent=t('Calculadora','Calculator');
+ document.title=$('#title').textContent+' · GugaChali';
+ $('#language').textContent=t('English','Português');
+ $('nav').replaceChildren();
+ labels().forEach((name,i)=>{
+  const b=document.createElement('button');
+  b.textContent=name;b.setAttribute('aria-pressed',mode===i);
+  b.onclick=()=>{if(mode!==i){mode=i;kind=0;draw()}};
+  $('nav').append(b);
+ });
+ const options=mode===1?[t('X% de Y','X% of Y'),t('Aumentar Y em X%','Increase Y by X%'),t('Diminuir Y em X%','Decrease Y by X%')]:[t('1º grau','Linear'),t('2º grau','Quadratic')];
+ const field=(name,example='')=>'<label>'+name+'<input required maxlength="160" autocomplete="off" placeholder="'+example+'"></label>';
+ const select='<label>'+t('Tipo','Type')+'<select>'+options.map(s=>'<option>'+s+'</option>').join('')+'</select></label>';
+ $('#fields').innerHTML=mode===0?field(labels()[0],'(12 + 3) × 2'):select+(mode===1?field('X (%)','15')+field(t('Valor Y','Value Y'),'200'):kind===0?field(t('Equação','Equation'),'2x + 4 = 10'):'<div class="row">'+field('a','1')+field('b','-5')+field('c','6')+'</div>');
+ if(mode){$('select').selectedIndex=kind;$('select').onchange=e=>{kind=e.target.selectedIndex;draw()}}
+ document.querySelectorAll('input').forEach((el,i)=>{el.value=values[i]||'';el.oninput=reset});
+ $('#hint').textContent=mode===0?t('Exemplo: √(81) + 2^3 · % = resto','Example: √(81) + 2^3 · % = modulo'):mode===1?'X % · Y':kind?'ax² + bx + c = 0':'2x + 4 = 10';
+ $('#keys').replaceChildren();
+ const keys=mode?['AC',t('Calcular','Calculate')]:['AC','(',')','⌫','√','^','%','÷','7','8','9','×','4','5','6','−','1','2','3','+','0',t(',','.'),'±','='];
+ keys.forEach((k,i)=>{
+  const b=document.createElement('button');b.textContent=k;
+  const submit=i===keys.length-1;
+  b.type=submit?'submit':'button';
+  b.className=submit?'go':k==='AC'?'clear':/^\d|[.,]/.test(k)?'':'op';
+  if(mode&&submit)b.style.gridColumn='span 3';
+  if(!submit)b.onclick=()=>{
+   const el=$('input');let a=el.selectionStart,z=el.selectionEnd;
+   if(k==='AC')document.querySelectorAll('input').forEach(v=>v.value='');
+   else if(k==='√'&&el.value)el.value='√('+el.value+')';
+   else if(k==='±')el.value='-('+el.value+')';
+   else el.setRangeText(k==='⌫'?'':k==='√'?'√(':k,k==='⌫'&&a===z?Math.max(0,a-1):a,z,'end');
+   el.focus();reset();
+  };
+  $('#keys').append(b);
+ });
+ reset();
+}
+$('#language').onclick=()=>{en=!en;draw(true)};
+function check(n){if(!Number.isFinite(n))throw Error(t('Resultado fora dos reais ou do limite numérico.','Non-real result or numeric overflow.'));return n}
+function invalid(){throw Error(t('Confira os valores e o formato.','Check the values and format.'))}
+function number(s){if(!/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(s))invalid();return check(Number(s))}
+function fmt(n){return check(n).toLocaleString(en?'en-US':'pt-BR',{maximumSignificantDigits:12,useGrouping:false})}
+// Precedence climbing, with right-associative powers and signed exponents.
+function expression(s){
+ if(s.length>160)invalid();
+ const tokens=s.replaceAll('**','^').match(/\d+\.?\d*|\.\d+|\/\/|\S/g)||[];
+ const level={'+':1,'-':1,'*':2,'/':2,'//':2,'%':2,'^':4};
+ let i=0;
+ function read(min){
+  const k=tokens[i++];let n;
+  if(k==='('){n=read(0);if(tokens[i++]!==')')invalid()}
+  else if(k==='-'||k==='+')n=(k==='-'?-1:1)*read(3);
+  else if(k==='√')n=check(Math.sqrt(read(5)));
+  else n=number(k);
+  while(level[tokens[i]]>=min){
+   const op=tokens[i++],r=read(level[op]+(op==='^'?0:1));
+   if(['/','//','%'].includes(op)&&r===0)throw Error(t('Divisão por zero.','Division by zero.'));
+   n=check(({'+':()=>n+r,'-':()=>n-r,'*':()=>n*r,'/':()=>n/r,'//':()=>Math.floor(n/r),'%':()=>n-Math.floor(n/r)*r,'^':()=>n**r})[op]());
+  }
+  return n;
+ }
+ const result=read(0);if(i!==tokens.length)invalid();return result;
+}
+function side(s){
+ if(/\d\s+\d/.test(s))invalid();
+ s=s.replace(/\s/g,'');
+ const terms=s.match(/[+-]?[^+-]+/g);
+ if(!terms||terms.join('')!==s)invalid();
+ let a=0,b=0;
+ for(const term of terms){
+  if(term.endsWith('x')){
+   const c=term.slice(0,-1);
+   a+=c==='-'?-1:c==='+'||!c?1:number(c);
+  }else b+=number(term);
+ }
+ return [check(a),check(b)];
+}
+function solve(v){
+ if(!mode)return fmt(expression(v[0]));
+ if(mode===1){
+  const [x,y]=v.map(number);
+  return fmt(y*[x/100,1+x/100,1-x/100][kind]);
+ }
+ if(!kind){
+  const parts=v[0].toLowerCase().split('=');
+  if(parts.length!==2||!/[xX]/.test(v[0]))invalid();
+  const [a,b]=side(parts[0]),[c,d]=side(parts[1]);
+  if(a===c)return b===d?t('Infinitas soluções','Infinite solutions'):t('Sem solução','No solution');
+  return 'x = '+fmt((d-b)/(a-c));
+ }
+ const [a,b,c]=v.map(number);
+ if(!a)throw Error(t('Use a diferente de zero.','Use a nonzero value for a.'));
+ const delta=check(b*b-4*a*c);
+ if(delta<0)return t('Sem raízes reais','No real roots');
+ if(!delta)return 'x = '+fmt(-b/(2*a));
+ const q=-0.5*(b+(b<0?-1:1)*Math.sqrt(delta));
+ return 'x₁ = '+fmt(q/a)+' · x₂ = '+fmt(c/q);
+}
+$('form').onsubmit=e=>{
+ e.preventDefault();reset();
+ try{out.textContent=solve([...document.querySelectorAll('input')].map(el=>el.value.trim().replaceAll(',','.').replaceAll('×','*').replaceAll('÷','/').replaceAll('−','-')))}
+ catch(err){out.className='error';out.textContent=err.message}
+};
+draw();
+</script>
+</html>
