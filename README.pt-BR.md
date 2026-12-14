@@ -1,17 +1,17 @@
 <p align="center"><strong>🇧🇷 Português</strong> · <a href="https://github.com/GugaChali/Calculadora-Python/blob/main/README.md">🇺🇸 English</a></p>
 
+[![Abrir calculadora](https://img.shields.io/badge/Abrir_calculadora-78E8D5?style=for-the-badge&logo=githubpages&logoColor=181717)](https://gugachali.github.io/Calculadora-Python/)
+
 <div align="center">
 
 # 🧮 Calculadora em Python
 
-**Uma calculadora de terminal criada do zero em Python.**
-
-Um projeto para praticar operações matemáticas, recursão, validação de entradas e análise de expressões com árvores de sintaxe abstrata.
+**Calculadora bilíngue para navegador e terminal.**
 
 <p>
   <img src="https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.x" />
   <img src="https://img.shields.io/badge/Status-Em_desenvolvimento-yellow?style=for-the-badge" alt="Em desenvolvimento" />
-  <img src="https://img.shields.io/badge/Interface-CLI-181717?style=for-the-badge&logo=windowsterminal&logoColor=white" alt="Interface de terminal" />
+  <img src="https://img.shields.io/badge/Interface-Web_%2B_CLI-181717?style=for-the-badge&logo=windowsterminal&logoColor=white" alt="Interface de terminal" />
 </p>
 
 [Recursos](#-recursos) · [Como funciona](#-como-funciona) · [Tecnologias](#-tecnologias) · [Como executar](#-como-executar)
@@ -20,25 +20,27 @@ Um projeto para praticar operações matemáticas, recursão, validação de ent
 
 ---
 
-## 📌 Sobre
+## 📱 Como usar
 
-Desenvolvi esta calculadora interativa para praticar programação em Python e resolução de problemas. Além da aritmética básica, o projeto explora avaliação recursiva, tratamento de exceções, validação de entradas e análise manual de texto. Vou ampliando os recursos conforme aprendo novos conceitos.
+[Abra a calculadora](https://gugachali.github.io/Calculadora-Python/) ou abra `index.html` localmente. Use o botão no topo para alternar entre português e inglês. No terminal, escolha o idioma ao iniciar.
+
+No celular, use as teclas da calculadora para montar uma expressão. Toque diretamente no campo se quiser abrir o teclado do celular. **AC** limpa os campos e **⌫** apaga um caractere ou a seleção.
 
 ## ✨ Recursos
 
-| Recurso | Descrição | Estado |
-| :--- | :--- | :---: |
-| ➕ **Operações básicas** | Soma, subtração, multiplicação e divisão | 🟢 |
-| ⚡ **Potenciação** | Cálculo de potências com `**` | 🟢 |
-| √ **Raiz quadrada** | Cálculo com o módulo `math` | 🟡 |
-| 🧮 **Expressões** | Avaliação recursiva com AST | 🟢 |
-| 📊 **Porcentagens** | Cálculos percentuais, aumentos e descontos | 🟢 |
-| 📐 **Equações de primeiro grau** | Análise inicial e extração de coeficientes | 🚧 |
-| 📈 **Equações de segundo grau** | Resolução de equações | ⏳ |
+| Modo | Exemplo na web | Resultado |
+| --- | --- | --- |
+| Expressão | `(12 + 3) × 2` | 30 |
+| Raiz e potência | `√(81) + 2^3` | 17 |
+| Porcentagem | Aumentar 200 em 15% | 230 |
+| Equação de 1º grau | `2x + 4 = 10` | x = 3 |
+| Equação de 2º grau | a = 1, b = −5, c = 6 | x = 3 ou x = 2 |
 
-<sub>🟢 Implementado · 🟡 Precisa de melhorias · 🚧 Em desenvolvimento · ⏳ Planejado</sub>
+Em expressões, `%` calcula o resto da divisão. Para aumentos e descontos, use **Porcentagem**.
 
 ## ⚙️ Como funciona
+
+A versão web usa HTML, CSS e JavaScript para calcular no navegador. A seguir, veja como funciona a versão em Python.
 
 ### Árvores de sintaxe abstrata (AST)
 O módulo `ast` do Python transforma cada expressão em uma árvore. A calculadora percorre essa árvore recursivamente e executa as operações aceitas sem usar `eval()`.
@@ -60,13 +62,13 @@ Laços de validação e blocos `try/except` permitem tentar de novo quando um n�
 ### Porcentagens
 Você pode calcular uma porcentagem de um valor, aplicar um aumento ou calcular um desconto.
 
-### Análise de equações
-O módulo de primeiro grau percorre os caracteres da expressão para identificar a variável e extrair coeficientes. A lógica de resolução está em desenvolvimento.
+### Equações
+A calculadora agrupa os termos em x e as constantes dos dois lados da igualdade. Para o segundo grau, calcula o discriminante de `ax² + bx + c = 0` e mostra as raízes reais.
 
 ## 🧰 Tecnologias
 
 <div align="center">
-  <img src="https://skillicons.dev/icons?i=python" height="64" alt="Python" />
+  <img src="https://skillicons.dev/icons?i=python,html,css,js" height="64" alt="Python, HTML, CSS, JavaScript" />
 </div>
 
 <br>
