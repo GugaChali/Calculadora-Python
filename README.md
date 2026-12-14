@@ -1,3 +1,5 @@
+<p align="center"><strong>🇺🇸 English</strong> · <a href="https://github.com/GugaChali/Calculadora-Python/blob/main/README.pt-BR.md">🇧🇷 Português</a></p>
+
 <div align="center">
 
 # 🧮 Python Calculator
@@ -12,7 +14,7 @@ Exploring mathematical operations, recursive algorithms, input validation, and e
   <img src="https://img.shields.io/badge/Interface-CLI-181717?style=for-the-badge&logo=windowsterminal&logoColor=white" alt="Command-line interface" />
 </p>
 
-[Features](#-features) · [How It Works](#-how-it-works) · [Technologies](#-technologies) · [Getting Started](#-getting-started) · [Roadmap](#-roadmap)
+[Features](#-features) · [How It Works](#-how-it-works) · [Technologies](#-technologies) · [Getting Started](#-getting-started)
 
 </div>
 
@@ -100,5 +102,12 @@ The first-degree equation module explores manual string parsing, character index
 
 ### 1. Clone the repository
 ```bash
-git clone [https://github.com/GugaChali/Calculadora-Python.git](https://github.com/GugaChali/Calculadora-Python.git)
+git clone https://github.com/GugaChali/Calculadora-Python.git
 cd Calculadora-Python
+```
+
+### 2. Start the calculator
+
+```bash
+python calculadora.py
+```
