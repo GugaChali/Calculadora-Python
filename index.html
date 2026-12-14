@@ -31,7 +31,7 @@ footer{padding:18px 6px}a{color:#c7b3ff}
 <header><h1><span>∑</span> <b id="title"></b></h1><button id="language"></button></header>
 <section>
 <nav></nav>
-<form>
+<form novalidate>
 <article><div id="fields"></div><small id="hint"></small><output aria-live="polite">0</output></article>
 <div id="keys"></div>
 </form>
@@ -80,7 +80,7 @@ function draw(keep=false){
    else if(k==='√'&&el.value)el.value='√('+el.value+')';
    else if(k==='±')el.value='-('+el.value+')';
    else el.setRangeText(k==='⌫'?'':k==='√'?'√(':k,k==='⌫'&&a===z?Math.max(0,a-1):a,z,'end');
-   el.focus();reset();
+   reset();
   };
   $('#keys').append(b);
  });
@@ -149,7 +149,9 @@ function solve(v){
 }
 $('form').onsubmit=e=>{
  e.preventDefault();reset();
- try{out.textContent=solve([...document.querySelectorAll('input')].map(el=>el.value.trim().replaceAll(',','.').replaceAll('×','*').replaceAll('÷','/').replaceAll('−','-')))}
+ try{
+  if(document.querySelector("input:invalid"))invalid();
+  out.textContent=solve([...document.querySelectorAll('input')].map(el=>el.value.trim().replaceAll(',','.').replaceAll('×','*').replaceAll('÷','/').replaceAll('−','-')))}
  catch(err){out.className='error';out.textContent=err.message}
 };
 draw();
