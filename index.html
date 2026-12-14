@@ -22,7 +22,7 @@ label,small,footer{color:#bdbdd9;font-size:14px}label{display:block;flex:1;margi
 output{display:block;font-size:32px;font-weight:600;color:#7af2dc;text-align:right;overflow-wrap:anywhere;margin-top:9px}
 output.error{color:#ffacac;font-size:18px}
 #keys{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
-#keys button{font-size:21px;min-height:52px}
+#keys button{touch-action:manipulation;font-size:21px;min-height:52px}
 .op{background:#39315c;color:#dcc6ff}.clear{color:#ffb7a5}
 button.go{background:#78e8d5;color:#102630;width:100%}
 footer{padding:18px 6px}a{color:#c7b3ff}
@@ -65,6 +65,22 @@ function draw(keep=false){
  $('#fields').innerHTML=mode===0?field(labels()[0],'(12 + 3) × 2'):select+(mode===1?field('X (%)','15')+field(t('Valor Y','Value Y'),'200'):kind===0?field(t('Equação','Equation'),'2x + 4 = 10'):'<div class="row">'+field('a','1')+field('b','-5')+field('c','6')+'</div>');
  if(mode){$('select').selectedIndex=kind;$('select').onchange=e=>{kind=e.target.selectedIndex;draw()}}
  document.querySelectorAll('input').forEach((el,i)=>{el.value=values[i]||'';el.oninput=reset});
+ if(!mode && navigator.maxTouchPoints>0){
+  const display=$('input');
+  function lock(){
+   display.readOnly=true;
+   display.inputMode='none';
+  }
+  function edit(){
+   display.readOnly=false;
+   display.inputMode='text';
+  }
+  lock();
+  display.addEventListener('pointerdown',edit);
+  display.addEventListener('click',edit);
+  display.addEventListener('blur',lock);
+  display.addEventListener('keydown',edit);
+ }
  $('#hint').textContent=mode===0?t('Exemplo: √(81) + 2^3 · % = resto','Example: √(81) + 2^3 · % = modulo'):mode===1?'X % · Y':kind?'ax² + bx + c = 0':'2x + 4 = 10';
  $('#keys').replaceChildren();
  const keys=mode?['AC',t('Calcular','Calculate')]:['AC','(',')','⌫','√','^','%','÷','7','8','9','×','4','5','6','−','1','2','3','+','0',t(',','.'),'±','='];
@@ -79,13 +95,25 @@ function draw(keep=false){
    if(k==='AC')document.querySelectorAll('input').forEach(v=>v.value='');
    else if(k==='√'&&el.value)el.value='√('+el.value+')';
    else if(k==='±')el.value='-('+el.value+')';
-   else el.setRangeText(k==='⌫'?'':k==='√'?'√(':k,k==='⌫'&&a===z?Math.max(0,a-1):a,z,'end');
+   else {
+    const insert=k==='⌫'?'':k==='√'?'√(':k;
+    if(k==='⌫'&&a===z)a=Math.max(0,a-1);
+    el.value=el.value.slice(0,a)+insert+el.value.slice(z);
+    el.setSelectionRange(a+insert.length,a+insert.length);
+   }
    reset();
   };
   $('#keys').append(b);
  });
  reset();
 }
+// Release the native keyboard before any keypad action, including equals.
+function leaveEditor(){
+ const active=document.activeElement;
+ if(active.matches('#fields input'))active.blur();
+}
+$('#keys').addEventListener('pointerdown',leaveEditor,true);
+$('#keys').addEventListener('click',leaveEditor,true);
 $('#language').onclick=()=>{en=!en;draw(true)};
 function check(n){if(!Number.isFinite(n))throw Error(t('Resultado fora dos reais ou do limite numérico.','Non-real result or numeric overflow.'));return n}
 function invalid(){throw Error(t('Confira os valores e o formato.','Check the values and format.'))}
